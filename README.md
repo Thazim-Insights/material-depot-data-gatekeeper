@@ -11,14 +11,26 @@ A building-materials seller can lose money on small data mistakes: a live produc
 
 | Area | Checked | Failed | Value at risk |
 |---|---|---|---|
-| Catalog | 260 rows | 47 (18.1%) | ₹2.11 crore (stock value) |
-| Orders | 2,050 orders | 587 (28.6%) | ₹2.77 crore (order value) |
+| Catalog | 260 rows | 47 (18.1%) | ₹21.08M (stock value) |
+| Orders | 2,050 orders | 587 (28.6%) | ₹27.65M (order value) |
 
 - Duplicate SKU is the biggest catalog problem (20 rows).
 - Failed warehouse sync is the biggest order problem (209 orders), with another 63 still pending.
 - 36 live SKUs are blocked by a failed check.
 - 52 orders are marked Delivered but still fail a rule.
 - 368 orders are on SKUs that failed the catalog check.
+
+## Dashboard preview
+No download needed. These are the report pages.
+
+**Catalog Quality**
+![Catalog Quality](dashboard_preview/01_catalog_quality.png)
+
+**Order Sync**
+![Order Sync](dashboard_preview/02_order_sync.png)
+
+**How It Works**
+![How It Works](dashboard_preview/03_how_it_works.png)
 
 ## How it works
 
@@ -50,6 +62,8 @@ A row can break more than one rule.
 ## Data model
 Catalog and orders are two fact tables that share one SKU table (`dim_sku`). Orders also link to a date table. Each failure is stored as its own row, so the report can count failures by reason.
 
+![Data model](dashboard_preview/04_model.png)
+
 Duplicate SKU IDs belong to different products, so their category or supplier shows as "Ambiguous" when the rows disagree, instead of picking one.
 
 ## Report pages
@@ -64,6 +78,7 @@ dataset/     raw CSV files
 SQL/         01 tables, 02 catalog checks, 03 order checks, 04 rules list
 python/      load_data.py, watcher.py
 dashboard/   Material_Depot_Control_Tower.pbix
+dashboard_preview/   report screenshots and model picture
 ```
 
 ## Input file format
